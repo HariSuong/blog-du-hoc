@@ -1,5 +1,6 @@
 import { ArrowLeft, MessagesSquare } from "lucide-react";
 import Link from "next/link";
+import { Suspense } from "react";
 import { AdminCommentRow } from "@/components/admin/admin-comment-row";
 import { LogoutButton } from "@/components/admin/logout-button";
 import { createClient } from "@/lib/supabase/server";
@@ -45,11 +46,11 @@ async function getAdminComments(): Promise<AdminCommentListItem[]> {
   });
 }
 
-export default async function AdminCommentsPage() {
+async function AdminCommentsContent() {
   const comments = await getAdminComments();
 
   return (
-    <div className="mx-auto w-full max-w-3xl flex-1 px-5 py-10 sm:px-6 sm:py-14">
+    <>
       <header className="mb-10 flex flex-wrap items-start justify-between gap-4">
         <div>
           <p className="text-sm text-muted">
@@ -74,7 +75,9 @@ export default async function AdminCommentsPage() {
 
       {comments.length === 0 ? (
         <div className="rounded-lg border border-dashed border-border bg-white/60 px-6 py-14 text-center">
-          <p className="font-serif text-xl font-bold tracking-normal text-ink">Chưa có bình luận nào</p>
+          <p className="font-serif text-xl font-bold tracking-normal text-ink">
+            Chưa có bình luận nào
+          </p>
           <p className="mt-2 text-sm text-muted">
             Khi độc giả để lại lời nhắn, chúng sẽ hiện ở đây.
           </p>
@@ -86,6 +89,39 @@ export default async function AdminCommentsPage() {
           ))}
         </ul>
       )}
+    </>
+  );
+}
+
+function AdminCommentsSkeleton() {
+  return (
+    <div className="animate-pulse" aria-hidden>
+      <div className="mb-10 flex items-start justify-between gap-4">
+        <div>
+          <div className="h-4 w-20 rounded bg-stone-200/70" />
+          <div className="mt-2 h-9 w-40 rounded bg-stone-200/80" />
+          <div className="mt-2 h-4 w-48 rounded bg-stone-200/50" />
+        </div>
+        <div className="h-10 w-24 rounded-md bg-stone-200/70" />
+      </div>
+      <div className="divide-y divide-border overflow-hidden rounded-lg border border-border bg-white">
+        {[1, 2, 3].map((i) => (
+          <div key={i} className="space-y-2 p-4">
+            <div className="h-4 w-1/3 rounded bg-stone-200/70" />
+            <div className="h-4 w-full rounded bg-stone-200/50" />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export default function AdminCommentsPage() {
+  return (
+    <div className="mx-auto w-full max-w-3xl flex-1 px-5 py-10 sm:px-6 sm:py-14">
+      <Suspense fallback={<AdminCommentsSkeleton />}>
+        <AdminCommentsContent />
+      </Suspense>
     </div>
   );
 }

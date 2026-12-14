@@ -45,7 +45,8 @@ function FormFallback() {
   );
 }
 
-async function EditPostForm({ id }: { id: string }) {
+async function EditPostForm({ params }: EditPostPageProps) {
+  const { id } = await params;
   const post = await getPostById(id);
 
   if (!post) {
@@ -77,13 +78,11 @@ async function EditPostForm({ id }: { id: string }) {
   );
 }
 
-export default async function EditPostPage({ params }: EditPostPageProps) {
-  const { id } = await params;
-
+export default function EditPostPage({ params }: EditPostPageProps) {
   return (
     <div className="mx-auto w-full max-w-2xl flex-1 px-5 py-10 sm:px-6 sm:py-14">
       <Suspense fallback={<FormFallback />}>
-        <EditPostForm id={id} />
+        <EditPostForm params={params} />
       </Suspense>
     </div>
   );

@@ -2,7 +2,6 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
-  partialPrefetching: true,
   // Cho phép upload PDF ebook + ảnh bìa qua Server Actions (mặc định chỉ 1MB)
   experimental: {
     serverActions: {
