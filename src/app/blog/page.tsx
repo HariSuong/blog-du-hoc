@@ -21,7 +21,9 @@ async function getAllPosts(): Promise<PostListItem[]> {
 
   const { data, error } = await supabase
     .from("posts")
-    .select("id, title, slug, excerpt, cover_image_url, created_at, content")
+    .select(
+      "id, title, slug, category, excerpt, cover_image_url, created_at, content",
+    )
     .order("created_at", { ascending: false });
 
   if (error) {

@@ -58,9 +58,9 @@ export default function ContactPage() {
             Hãy gửi lời nhắn
           </h1>
           <p className="mt-5 max-w-md font-sans text-[15px] font-light leading-relaxed text-ink/75 sm:text-base">
-            Cảm ơn bạn đã ghé thăm Little Journal. Nếu muốn chào hỏi, góp ý
-            hoặc đơn giản là chia sẻ một chuyến đi — mình luôn vui khi nhận được
-            tin nhắn.
+            Cảm ơn bạn đã ghé thăm Little Journal. Nếu bạn có câu hỏi về
+            Software Testing, góp ý nội dung hoặc muốn trao đổi chuyên môn — mình
+            luôn sẵn sàng kết nối.
           </p>
 
           <a

@@ -9,6 +9,7 @@ import { CommentsSection } from "@/components/comments/comments-section";
 import { PostContentHtml } from "@/components/post-content";
 import { RecentPosts } from "@/components/recent-posts";
 import { SiteShell } from "@/components/site-shell";
+import { getCategoryBySlug, getCategoryLabel } from "@/lib/categories";
 import {
   estimateReadingTime,
   formatReadingTime,
@@ -32,7 +33,7 @@ async function getPostBySlug(slug: string): Promise<Post | null> {
   const { data, error } = await supabase
     .from("posts")
     .select(
-      "id, title, slug, excerpt, content, cover_image_url, created_at, updated_at",
+      "id, title, slug, category, excerpt, content, cover_image_url, created_at, updated_at",
     )
     .eq("slug", slug)
     .maybeSingle();
@@ -77,7 +78,9 @@ async function getRecentPosts(
 
   const { data, error } = await supabase
     .from("posts")
-    .select("id, title, slug, excerpt, cover_image_url, created_at, content")
+    .select(
+      "id, title, slug, category, excerpt, cover_image_url, created_at, content",
+    )
     .neq("id", excludeId)
     .order("created_at", { ascending: false })
     .limit(3);
@@ -118,11 +121,29 @@ async function PostBody({ params }: PostPageProps) {
   ]);
 
   const readingTime = formatReadingTime(estimateReadingTime(post.content));
+  const categoryInfo = post.category ? getCategoryBySlug(post.category) : undefined;
+  const categoryLabel = getCategoryLabel(post.category);
 
   return (
     <>
       <article>
         <header className="mb-10 text-center sm:mb-12">
+          {categoryLabel ? (
+            <div className="mb-4">
+              {categoryInfo ? (
+                <Link
+                  href={`/category/${categoryInfo.slug}`}
+                  className="inline-block rounded-full bg-sage px-3.5 py-1 font-sans text-xs font-medium tracking-wide text-ink transition-opacity hover:opacity-80"
+                >
+                  {categoryInfo.label}
+                </Link>
+              ) : (
+                <span className="inline-block rounded-full bg-sage px-3.5 py-1 font-sans text-xs font-medium tracking-wide text-ink">
+                  {categoryLabel}
+                </span>
+              )}
+            </div>
+          ) : null}
           <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 font-sans text-sm font-light tracking-wide text-muted">
             <time dateTime={post.created_at}>
               {formatPostDate(post.created_at)}

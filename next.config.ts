@@ -12,12 +12,6 @@ const nextConfig: NextConfig = {
   // Tránh Next.js nhầm root với thư mục home khi có package-lock ở ngoài project
   turbopack: {
     root: process.cwd(),
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
   },
   images: {
     remotePatterns: [

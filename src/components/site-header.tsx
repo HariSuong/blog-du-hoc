@@ -5,8 +5,10 @@ import { usePathname } from "next/navigation";
 
 const NAV_ITEMS = [
   { href: "/", label: "Home" },
-  { href: "/blog", label: "Blog" },
-  { href: "/ebooks", label: "Ebooks" },
+  { href: "/category/cau-hoi-interview", label: "Câu hỏi interview" },
+  { href: "/category/ai-testing", label: "AI Testing" },
+  { href: "/category/api", label: "API" },
+  { href: "/category/database", label: "Database" },
   { href: "/contact", label: "Contact" },
 ] as const;
 

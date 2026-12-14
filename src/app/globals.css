@@ -50,6 +50,16 @@ body {
   pointer-events: none;
 }
 
+.tiptap-editor h1 {
+  font-family: var(--font-heading), ui-serif, Georgia, serif;
+  font-size: 1.875rem;
+  font-weight: 700;
+  letter-spacing: normal;
+  line-height: 1.25;
+  margin: 1.75rem 0 0.85rem;
+  color: var(--ink);
+}
+
 .tiptap-editor h2 {
   font-family: var(--font-heading), ui-serif, Georgia, serif;
   font-size: 1.5rem;
@@ -62,11 +72,21 @@ body {
 
 .tiptap-editor h3 {
   font-family: var(--font-heading), ui-serif, Georgia, serif;
-  font-size: 1.2rem;
+  font-size: 1.25rem;
   font-weight: 700;
   letter-spacing: normal;
   line-height: 1.35;
   margin: 1.25rem 0 0.5rem;
+  color: var(--ink);
+}
+
+.tiptap-editor h4 {
+  font-family: var(--font-heading), ui-serif, Georgia, serif;
+  font-size: 1.075rem;
+  font-weight: 700;
+  letter-spacing: normal;
+  line-height: 1.4;
+  margin: 1rem 0 0.4rem;
   color: var(--ink);
 }
 
@@ -109,6 +129,11 @@ body {
   color: var(--ink);
 }
 
+.tiptap-editor u {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .tiptap-editor img {
   border-radius: 0.5rem;
   display: block;
@@ -123,6 +148,34 @@ body {
   text-underline-offset: 2px;
 }
 
+.tiptap-editor code {
+  background-color: #f3f4f6;
+  border-radius: 0.25rem;
+  color: #111827;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.875em;
+  padding: 0.15em 0.35em;
+}
+
+.tiptap-editor pre {
+  background-color: #111827;
+  border-radius: 0.5rem;
+  color: #f9fafb;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  margin: 1rem 0;
+  overflow-x: auto;
+  padding: 1rem 1.25rem;
+}
+
+.tiptap-editor pre code {
+  background: none;
+  color: inherit;
+  font-size: inherit;
+  padding: 0;
+}
+
 .tiptap-editor [style*="text-align: center"],
 .tiptap-editor .has-text-align-center {
   text-align: center;
@@ -131,6 +184,16 @@ body {
 .tiptap-editor [style*="text-align: left"],
 .tiptap-editor .has-text-align-left {
   text-align: left;
+}
+
+.tiptap-editor [style*="text-align: right"],
+.tiptap-editor .has-text-align-right {
+  text-align: right;
+}
+
+.tiptap-editor [style*="text-align: justify"],
+.tiptap-editor .has-text-align-justify {
+  text-align: justify;
 }
 
 /* —— Trang đọc bài: chỉnh bổ sung cho @tailwindcss/typography —— */
@@ -196,6 +259,48 @@ body {
   text-align: left;
 }
 
+.prose-journal [style*="text-align: right"],
+.prose-journal .has-text-align-right {
+  text-align: right;
+}
+
+.prose-journal [style*="text-align: justify"],
+.prose-journal .has-text-align-justify {
+  text-align: justify;
+}
+
+.prose-journal u {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .prose-journal > p:empty {
   display: none;
+}
+
+.prose-journal pre {
+  background-color: #111827;
+  border-radius: 0.5rem;
+  color: #f9fafb;
+  overflow-x: auto;
+  padding: 1.1rem 1.25rem;
+}
+
+.prose-journal pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+
+.prose-journal :not(pre) > code {
+  background-color: #f3f4f6;
+  border-radius: 0.25rem;
+  color: #111827;
+  font-weight: 500;
+  padding: 0.15em 0.35em;
+}
+
+.prose-journal :not(pre) > code::before,
+.prose-journal :not(pre) > code::after {
+  content: none;
 }

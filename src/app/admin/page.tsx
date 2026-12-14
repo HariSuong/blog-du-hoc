@@ -1,8 +1,10 @@
-import { BookOpen, MessagesSquare, Pencil, Plus } from "lucide-react";
+import { ExternalLink, MessagesSquare, Pencil, Plus } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { Suspense } from "react";
 import { DeletePostButton } from "@/components/admin/delete-post-button";
 import { LogoutButton } from "@/components/admin/logout-button";
+import { getCategoryLabel } from "@/lib/categories";
 import { formatPostDate } from "@/lib/format-date";
 import { createClient } from "@/lib/supabase/server";
 
@@ -14,6 +16,7 @@ type AdminPostRow = {
   id: string;
   title: string;
   slug: string;
+  category: string | null;
   excerpt: string | null;
   cover_image_url: string | null;
   created_at: string;
@@ -26,7 +29,7 @@ async function getAdminPosts(): Promise<AdminPostRow[]> {
   const { data, error } = await supabase
     .from("posts")
     .select(
-      "id, title, slug, excerpt, cover_image_url, created_at, comments(count)",
+      "id, title, slug, category, excerpt, cover_image_url, created_at, comments(count)",
     )
     .order("created_at", { ascending: false });
 
@@ -38,7 +41,7 @@ async function getAdminPosts(): Promise<AdminPostRow[]> {
   return (data ?? []) as AdminPostRow[];
 }
 
-export default async function AdminDashboardPage() {
+async function AdminDashboardContent() {
   const posts = await getAdminPosts();
   const totalComments = posts.reduce(
     (sum, post) => sum + (post.comments?.[0]?.count ?? 0),
@@ -46,7 +49,7 @@ export default async function AdminDashboardPage() {
   );
 
   return (
-    <div className="mx-auto w-full max-w-3xl flex-1 px-5 py-10 sm:px-6 sm:py-14">
+    <>
       <header className="mb-10 flex flex-wrap items-start justify-between gap-4">
         <div>
           <p className="text-sm text-muted">
@@ -70,13 +73,6 @@ export default async function AdminDashboardPage() {
                 {totalComments}
               </span>
             ) : null}
-          </Link>
-          <Link
-            href="/admin/ebooks"
-            className="inline-flex items-center gap-1.5 rounded-md border border-border bg-white px-3 py-2.5 text-sm text-muted transition-colors hover:text-ink"
-          >
-            <BookOpen className="size-4" aria-hidden />
-            Ebooks
           </Link>
           <Link
             href="/admin/posts/new"
@@ -107,6 +103,7 @@ export default async function AdminDashboardPage() {
         <ul className="divide-y divide-border overflow-hidden rounded-lg border border-border bg-white">
           {posts.map((post) => {
             const commentCount = post.comments?.[0]?.count ?? 0;
+            const categoryLabel = getCategoryLabel(post.category);
 
             return (
               <li
@@ -130,9 +127,20 @@ export default async function AdminDashboardPage() {
                 </div>
 
                 <div className="min-w-0 flex-1">
-                  <h2 className="truncate font-serif text-lg font-bold tracking-normal text-ink">
-                    {post.title || "Không tiêu đề"}
-                  </h2>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h2 className="truncate font-serif text-lg font-bold tracking-normal text-ink">
+                      {post.title || "Không tiêu đề"}
+                    </h2>
+                    <span
+                      className={`inline-block shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium ${
+                        categoryLabel
+                          ? "bg-sage text-ink"
+                          : "bg-stone-100 text-muted"
+                      }`}
+                    >
+                      {categoryLabel ?? "Chưa phân loại"}
+                    </span>
+                  </div>
                   <div className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
                     <time dateTime={post.created_at}>
                       {formatPostDate(post.created_at)}
@@ -148,6 +156,15 @@ export default async function AdminDashboardPage() {
                 </div>
 
                 <div className="flex items-center gap-4 sm:shrink-0">
+                  <Link
+                    href={`/posts/${post.slug}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-sm text-muted transition-colors hover:text-ink"
+                  >
+                    <ExternalLink className="size-3.5" aria-hidden />
+                    Xem bài
+                  </Link>
                   <Link
                     href={`/admin/posts/${post.id}/edit`}
                     className="inline-flex items-center gap-1 text-sm text-muted transition-colors hover:text-ink"
@@ -165,6 +182,45 @@ export default async function AdminDashboardPage() {
           })}
         </ul>
       )}
+    </>
+  );
+}
+
+function AdminDashboardSkeleton() {
+  return (
+    <div className="animate-pulse" aria-hidden>
+      <div className="mb-10 flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <div className="h-4 w-24 rounded bg-stone-200/70" />
+          <div className="mt-2 h-9 w-36 rounded bg-stone-200/80" />
+        </div>
+        <div className="flex gap-2">
+          <div className="h-10 w-28 rounded-md bg-stone-200/70" />
+          <div className="h-10 w-32 rounded-md bg-stone-200/80" />
+          <div className="h-10 w-24 rounded-md bg-stone-200/70" />
+        </div>
+      </div>
+      <div className="divide-y divide-border overflow-hidden rounded-lg border border-border bg-white">
+        {[1, 2, 3].map((i) => (
+          <div key={i} className="flex items-center gap-4 p-4">
+            <div className="size-14 shrink-0 rounded-md bg-stone-200/70" />
+            <div className="flex-1 space-y-2">
+              <div className="h-5 w-2/3 rounded bg-stone-200/70" />
+              <div className="h-4 w-1/3 rounded bg-stone-200/50" />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export default function AdminDashboardPage() {
+  return (
+    <div className="mx-auto w-full max-w-3xl flex-1 px-5 py-10 sm:px-6 sm:py-14">
+      <Suspense fallback={<AdminDashboardSkeleton />}>
+        <AdminDashboardContent />
+      </Suspense>
     </div>
   );
 }

@@ -2,6 +2,7 @@ export type Post = {
   id: string;
   title: string;
   slug: string;
+  category: string | null;
   excerpt: string | null;
   content: string;
   cover_image_url: string | null;
@@ -11,7 +12,7 @@ export type Post = {
 
 export type PostListItem = Pick<
   Post,
-  "id" | "title" | "slug" | "excerpt" | "cover_image_url" | "created_at"
+  "id" | "title" | "slug" | "category" | "excerpt" | "cover_image_url" | "created_at"
 > & {
   content?: string | null;
 };

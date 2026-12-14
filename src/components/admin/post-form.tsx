@@ -1,11 +1,12 @@
 "use client";
 
-import { Loader2 } from "lucide-react";
+import { ExternalLink, Loader2 } from "lucide-react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { Suspense, useState, useTransition } from "react";
 import type { PostActionResult } from "@/app/admin/actions";
 import { CoverImageField } from "@/components/admin/cover-image-field";
+import { CATEGORIES } from "@/lib/categories";
 import type { Post } from "@/types/post";
 
 const RichTextEditor = dynamic(
@@ -72,6 +73,32 @@ export function PostForm({ mode, post, action }: PostFormProps) {
         />
       </div>
 
+      <div>
+        <label
+          htmlFor="category"
+          className="mb-1.5 block text-sm font-medium text-ink"
+        >
+          Chuyên mục <span className="text-red-600">*</span>
+        </label>
+        <select
+          id="category"
+          name="category"
+          required
+          defaultValue={post?.category ?? ""}
+          disabled={pending}
+          className="w-full rounded-md border border-border bg-white px-3.5 py-2.5 text-sm text-ink outline-none transition-shadow focus:border-sage focus:ring-2 focus:ring-sage/25 disabled:opacity-60"
+        >
+          <option value="" disabled>
+            -- Chọn chuyên mục --
+          </option>
+          {CATEGORIES.map((cat) => (
+            <option key={cat.slug} value={cat.slug}>
+              {cat.label}
+            </option>
+          ))}
+        </select>
+      </div>
+
       <CoverImageField existingUrl={post?.cover_image_url} />
 
       <div>
@@ -125,6 +152,17 @@ export function PostForm({ mode, post, action }: PostFormProps) {
         >
           Hủy
         </Link>
+        {mode === "edit" && post?.slug ? (
+          <Link
+            href={`/posts/${post.slug}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`inline-flex items-center gap-1.5 rounded-md border border-border bg-white px-4 py-2.5 text-sm text-muted transition-colors hover:text-ink ${pending ? "pointer-events-none opacity-60" : ""}`}
+          >
+            <ExternalLink className="size-4" aria-hidden />
+            Xem bài
+          </Link>
+        ) : null}
       </div>
     </form>
   );

@@ -23,7 +23,7 @@ export function RichTextEditor({
   name = "content",
   initialContent = "",
   disabled = false,
-  placeholder = "Viết những gì bạn muốn giữ lại…",
+  placeholder = "Viết nội dung bài chia sẻ kỹ thuật…",
 }: RichTextEditorProps) {
   const [html, setHtml] = useState(initialContent);
   const [uploading, setUploading] = useState(false);
@@ -50,9 +50,7 @@ export function RichTextEditor({
     immediatelyRender: false,
     extensions: [
       StarterKit.configure({
-        heading: { levels: [2, 3] },
-        code: false,
-        codeBlock: false,
+        heading: { levels: [1, 2, 3, 4] },
         link: false,
       }),
       Placeholder.configure({ placeholder }),
@@ -73,7 +71,7 @@ export function RichTextEditor({
       }),
       TextAlign.configure({
         types: ["heading", "paragraph"],
-        alignments: ["left", "center"],
+        alignments: ["left", "center", "right", "justify"],
       }),
     ],
     content: initialContent || "",

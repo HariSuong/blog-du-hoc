@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { getCategoryLabel } from "@/lib/categories";
 import {
   estimateReadingTime,
   formatReadingTime,
@@ -12,6 +13,7 @@ type PostCardProps = {
 
 export function PostCard({ post }: PostCardProps) {
   const minutes = estimateReadingTime(post.content ?? post.excerpt);
+  const categoryLabel = getCategoryLabel(post.category);
 
   return (
     <article className="group flex h-full flex-col overflow-hidden bg-white shadow-sm ring-1 ring-black/5 transition-shadow hover:shadow-md">
@@ -35,9 +37,16 @@ export function PostCard({ post }: PostCardProps) {
         </div>
 
         <div className="flex flex-1 flex-col bg-sage px-5 py-5 sm:px-6 sm:py-6">
-          <p className="font-sans text-xs font-light uppercase tracking-[0.14em] text-ink/55">
-            {formatReadingTime(minutes)}
-          </p>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="font-sans text-xs font-light uppercase tracking-[0.14em] text-ink/55">
+              {formatReadingTime(minutes)}
+            </p>
+            {categoryLabel ? (
+              <span className="inline-block rounded-full bg-white/75 px-2.5 py-0.5 font-sans text-[11px] font-medium tracking-wide text-ink">
+                {categoryLabel}
+              </span>
+            ) : null}
+          </div>
           <h2 className="mt-2 font-serif text-xl font-bold leading-snug tracking-normal text-ink sm:text-[1.35rem]">
             {post.title || "Không tiêu đề"}
           </h2>

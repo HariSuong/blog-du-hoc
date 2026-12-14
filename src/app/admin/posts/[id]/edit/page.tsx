@@ -20,7 +20,7 @@ async function getPostById(id: string): Promise<Post | null> {
   const { data, error } = await supabase
     .from("posts")
     .select(
-      "id, title, slug, excerpt, content, cover_image_url, created_at, updated_at",
+      "id, title, slug, category, excerpt, content, cover_image_url, created_at, updated_at",
     )
     .eq("id", id)
     .maybeSingle();

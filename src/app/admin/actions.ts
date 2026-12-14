@@ -2,6 +2,7 @@
 
 import { revalidatePath, revalidateTag } from "next/cache";
 import { redirect } from "next/navigation";
+import { CATEGORIES, isValidCategory } from "@/lib/categories";
 import { createExcerpt } from "@/lib/excerpt";
 import { isEmptyHtml } from "@/lib/html";
 import { createSlug } from "@/lib/slug";
@@ -13,6 +14,10 @@ function revalidatePosts(slug?: string) {
   revalidatePath("/");
   revalidatePath("/blog");
   revalidatePath("/admin");
+  for (const cat of CATEGORIES) {
+    revalidateTag(`category-${cat.slug}`, "max");
+    revalidatePath(`/category/${cat.slug}`);
+  }
   if (slug) {
     revalidateTag(`post-${slug}`, "max");
     revalidatePath(`/posts/${slug}`);
@@ -78,8 +83,13 @@ export async function createPost(formData: FormData): Promise<PostActionResult> 
 
   const titleRaw = String(formData.get("title") ?? "").trim();
   const title = titleRaw || "Không tiêu đề";
+  const categoryRaw = String(formData.get("category") ?? "").trim();
   const content = String(formData.get("content") ?? "").trim();
   const coverFile = formData.get("cover_image");
+
+  if (!isValidCategory(categoryRaw)) {
+    return { error: "Vui lòng chọn chuyên mục cho bài viết." };
+  }
 
   if (isEmptyHtml(content)) {
     return { error: "Nội dung bài viết không được để trống." };
@@ -99,6 +109,7 @@ export async function createPost(formData: FormData): Promise<PostActionResult> 
   const { error } = await supabase.from("posts").insert({
     title,
     slug,
+    category: categoryRaw,
     content,
     excerpt,
     cover_image_url: coverImageUrl,
@@ -133,10 +144,15 @@ export async function updatePost(
 
   const titleRaw = String(formData.get("title") ?? "").trim();
   const title = titleRaw || "Không tiêu đề";
+  const categoryRaw = String(formData.get("category") ?? "").trim();
   const content = String(formData.get("content") ?? "").trim();
   const existingCover = String(formData.get("existing_cover") ?? "").trim();
   const removeCover = String(formData.get("remove_cover") ?? "") === "true";
   const coverFile = formData.get("cover_image");
+
+  if (!isValidCategory(categoryRaw)) {
+    return { error: "Vui lòng chọn chuyên mục cho bài viết." };
+  }
 
   if (isEmptyHtml(content)) {
     return { error: "Nội dung bài viết không được để trống." };
@@ -156,6 +172,7 @@ export async function updatePost(
     .from("posts")
     .update({
       title,
+      category: categoryRaw,
       content,
       excerpt,
       cover_image_url: coverImageUrl,

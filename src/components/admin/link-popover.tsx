@@ -10,24 +10,19 @@ type LinkPopoverProps = {
   onRemove?: () => void;
 };
 
-export function LinkPopover({
-  open,
+function LinkPopoverInner({
   initialUrl = "",
   onClose,
   onSubmit,
   onRemove,
-}: LinkPopoverProps) {
+}: Omit<LinkPopoverProps, "open">) {
   const [url, setUrl] = useState(initialUrl);
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    if (open) {
-      setUrl(initialUrl);
-      requestAnimationFrame(() => inputRef.current?.focus());
-    }
-  }, [open, initialUrl]);
-
-  if (!open) return null;
+    const id = requestAnimationFrame(() => inputRef.current?.focus());
+    return () => cancelAnimationFrame(id);
+  }, []);
 
   function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
@@ -84,5 +79,25 @@ export function LinkPopover({
         </div>
       </form>
     </div>
+  );
+}
+
+export function LinkPopover({
+  open,
+  initialUrl = "",
+  onClose,
+  onSubmit,
+  onRemove,
+}: LinkPopoverProps) {
+  if (!open) return null;
+
+  return (
+    <LinkPopoverInner
+      key={initialUrl}
+      initialUrl={initialUrl}
+      onClose={onClose}
+      onSubmit={onSubmit}
+      onRemove={onRemove}
+    />
   );
 }

@@ -3,10 +3,16 @@
 import type { Editor } from "@tiptap/react";
 import {
   AlignCenter,
+  AlignJustify,
   AlignLeft,
+  AlignRight,
   Bold,
+  Code,
+  FileCode2,
+  Heading1,
   Heading2,
   Heading3,
+  Heading4,
   ImagePlus,
   Italic,
   Link2,
@@ -14,8 +20,13 @@ import {
   ListOrdered,
   Loader2,
   Minus,
+  Pilcrow,
   Quote,
+  Redo2,
+  RemoveFormatting,
   Strikethrough,
+  Underline,
+  Undo2,
 } from "lucide-react";
 import { useRef, useState } from "react";
 import { LinkPopover } from "@/components/admin/link-popover";
@@ -49,7 +60,7 @@ function ToolbarButton({
       title={label}
       className={`inline-flex size-8 items-center justify-center rounded-md text-sm transition-colors disabled:opacity-40 ${
         active
-          ? "bg-sage/15 text-ink"
+          ? "bg-sage font-medium text-ink"
           : "text-muted hover:bg-stone-100 hover:text-ink"
       }`}
     >
@@ -77,6 +88,51 @@ export function EditorToolbar({
 
   return (
     <div className="relative flex flex-wrap items-center gap-0.5 border-b border-border bg-stone-50/80 px-2 py-1.5">
+      {/* Nhóm Heading & Đoạn văn */}
+      <ToolbarButton
+        label="Đoạn văn (P)"
+        disabled={disabled}
+        active={editor.isActive("paragraph")}
+        onClick={() => editor.chain().focus().setParagraph().run()}
+      >
+        <Pilcrow className="size-4" />
+      </ToolbarButton>
+      <ToolbarButton
+        label="Tiêu đề H1"
+        disabled={disabled}
+        active={editor.isActive("heading", { level: 1 })}
+        onClick={() => editor.chain().focus().toggleHeading({ level: 1 }).run()}
+      >
+        <Heading1 className="size-4" />
+      </ToolbarButton>
+      <ToolbarButton
+        label="Tiêu đề H2"
+        disabled={disabled}
+        active={editor.isActive("heading", { level: 2 })}
+        onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}
+      >
+        <Heading2 className="size-4" />
+      </ToolbarButton>
+      <ToolbarButton
+        label="Tiêu đề H3"
+        disabled={disabled}
+        active={editor.isActive("heading", { level: 3 })}
+        onClick={() => editor.chain().focus().toggleHeading({ level: 3 }).run()}
+      >
+        <Heading3 className="size-4" />
+      </ToolbarButton>
+      <ToolbarButton
+        label="Tiêu đề H4"
+        disabled={disabled}
+        active={editor.isActive("heading", { level: 4 })}
+        onClick={() => editor.chain().focus().toggleHeading({ level: 4 }).run()}
+      >
+        <Heading4 className="size-4" />
+      </ToolbarButton>
+
+      <Divider />
+
+      {/* Nhóm định dạng chữ */}
       <ToolbarButton
         label="In đậm"
         disabled={disabled}
@@ -94,6 +150,14 @@ export function EditorToolbar({
         <Italic className="size-4" />
       </ToolbarButton>
       <ToolbarButton
+        label="Gạch chân"
+        disabled={disabled}
+        active={editor.isActive("underline")}
+        onClick={() => editor.chain().focus().toggleUnderline().run()}
+      >
+        <Underline className="size-4" />
+      </ToolbarButton>
+      <ToolbarButton
         label="Gạch ngang"
         disabled={disabled}
         active={editor.isActive("strike")}
@@ -101,24 +165,13 @@ export function EditorToolbar({
       >
         <Strikethrough className="size-4" />
       </ToolbarButton>
-
-      <Divider />
-
       <ToolbarButton
-        label="Tiêu đề H2"
+        label="Code inline"
         disabled={disabled}
-        active={editor.isActive("heading", { level: 2 })}
-        onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}
+        active={editor.isActive("code")}
+        onClick={() => editor.chain().focus().toggleCode().run()}
       >
-        <Heading2 className="size-4" />
-      </ToolbarButton>
-      <ToolbarButton
-        label="Tiêu đề H3"
-        disabled={disabled}
-        active={editor.isActive("heading", { level: 3 })}
-        onClick={() => editor.chain().focus().toggleHeading({ level: 3 }).run()}
-      >
-        <Heading3 className="size-4" />
+        <Code className="size-4" />
       </ToolbarButton>
 
       <Divider />
@@ -151,6 +204,14 @@ export function EditorToolbar({
         <Quote className="size-4" />
       </ToolbarButton>
       <ToolbarButton
+        label="Code block"
+        disabled={disabled}
+        active={editor.isActive("codeBlock")}
+        onClick={() => editor.chain().focus().toggleCodeBlock().run()}
+      >
+        <FileCode2 className="size-4" />
+      </ToolbarButton>
+      <ToolbarButton
         label="Đường kẻ ngang"
         disabled={disabled}
         onClick={() => editor.chain().focus().setHorizontalRule().run()}
@@ -160,6 +221,7 @@ export function EditorToolbar({
 
       <Divider />
 
+      {/* Nhóm căn lề */}
       <ToolbarButton
         label="Căn trái"
         disabled={disabled}
@@ -175,6 +237,22 @@ export function EditorToolbar({
         onClick={() => editor.chain().focus().setTextAlign("center").run()}
       >
         <AlignCenter className="size-4" />
+      </ToolbarButton>
+      <ToolbarButton
+        label="Căn phải"
+        disabled={disabled}
+        active={editor.isActive({ textAlign: "right" })}
+        onClick={() => editor.chain().focus().setTextAlign("right").run()}
+      >
+        <AlignRight className="size-4" />
+      </ToolbarButton>
+      <ToolbarButton
+        label="Căn đều hai bên"
+        disabled={disabled}
+        active={editor.isActive({ textAlign: "justify" })}
+        onClick={() => editor.chain().focus().setTextAlign("justify").run()}
+      >
+        <AlignJustify className="size-4" />
       </ToolbarButton>
 
       <Divider />
@@ -197,6 +275,33 @@ export function EditorToolbar({
         ) : (
           <ImagePlus className="size-4" />
         )}
+      </ToolbarButton>
+
+      <Divider />
+
+      {/* Nhóm tiện ích */}
+      <ToolbarButton
+        label="Hoàn tác (Undo)"
+        disabled={disabled || !editor.can().undo()}
+        onClick={() => editor.chain().focus().undo().run()}
+      >
+        <Undo2 className="size-4" />
+      </ToolbarButton>
+      <ToolbarButton
+        label="Làm lại (Redo)"
+        disabled={disabled || !editor.can().redo()}
+        onClick={() => editor.chain().focus().redo().run()}
+      >
+        <Redo2 className="size-4" />
+      </ToolbarButton>
+      <ToolbarButton
+        label="Xóa định dạng"
+        disabled={disabled}
+        onClick={() =>
+          editor.chain().focus().unsetAllMarks().clearNodes().run()
+        }
+      >
+        <RemoveFormatting className="size-4" />
       </ToolbarButton>
 
       <input

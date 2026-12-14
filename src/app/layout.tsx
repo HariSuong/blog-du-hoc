@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Montserrat, Playfair_Display } from "next/font/google";
+import type { ReactNode } from "react";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -21,10 +22,14 @@ export const metadata: Metadata = {
     template: "%s · Little Journal",
   },
   description:
-    "Góc nhỏ của riêng mình — nhật ký cá nhân về những ngày thường khi du học.",
+    "Blog chia sẻ kiến thức chuyên ngành IT & Software Testing: Câu hỏi interview, AI Testing, API và Database.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: ReactNode;
+}>) {
   return (
     <html
       lang="vi"
