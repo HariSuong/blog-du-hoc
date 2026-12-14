@@ -8,8 +8,8 @@
   --card: #ffffff;
   --muted: #6b7280;
   --border: #e5e7eb;
-  --sage: #d1e1d6;
-  --sage-deep: #8fa89a;
+  --sage: #e6f0fe;
+  --sage-deep: #205ae0;
   --ink: #111827;
   --cta: #000000;
 }
@@ -202,7 +202,7 @@ body {
 }
 
 .prose-journal blockquote {
-  border-left-color: #d1e1d6 !important;
+  border-left-color: #205ae0 !important;
   border-left-width: 4px !important;
   color: #4b5563;
   font-style: italic;
@@ -245,8 +245,8 @@ body {
 }
 
 .prose-journal a:hover {
-  color: #8fa89a;
-  text-decoration-color: #8fa89a;
+  color: #205ae0;
+  text-decoration-color: #205ae0;
 }
 
 .prose-journal [style*="text-align: center"],

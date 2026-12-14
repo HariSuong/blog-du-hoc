@@ -57,7 +57,7 @@ async function AdminEbooksList() {
               key={ebook.id}
               className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:gap-5"
             >
-              <div className="relative size-16 shrink-0 overflow-hidden rounded-md bg-sage sm:size-14">
+              <div className="relative size-16 shrink-0 overflow-hidden rounded-md bg-sage/15 sm:size-14">
                 {ebook.cover_image_url ? (
                   <Image
                     src={ebook.cover_image_url}

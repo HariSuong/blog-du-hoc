@@ -14,7 +14,7 @@ export default function AdminLoginPage() {
             href="/"
             className="font-serif text-2xl font-bold tracking-normal text-ink transition-opacity hover:opacity-70"
           >
-            Little Journal
+            Nhi Do
           </Link>
           <p className="mt-2 text-sm text-muted">Khu vực riêng của bạn</p>
         </div>

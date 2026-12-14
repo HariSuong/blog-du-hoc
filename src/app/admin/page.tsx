@@ -54,7 +54,7 @@ async function AdminDashboardContent() {
         <div>
           <p className="text-sm text-muted">
             <Link href="/" className="transition-colors hover:text-ink">
-              Little Journal
+              Nhi Do
             </Link>
           </p>
           <h1 className="mt-1 font-serif text-3xl font-bold tracking-normal text-ink">
@@ -69,7 +69,7 @@ async function AdminDashboardContent() {
             <MessagesSquare className="size-4" aria-hidden />
             Bình luận
             {totalComments > 0 ? (
-              <span className="rounded-full bg-sage px-1.5 py-0.5 text-xs font-medium text-ink">
+              <span className="rounded-full bg-sage-deep px-1.5 py-0.5 text-xs font-medium text-white">
                 {totalComments}
               </span>
             ) : null}
@@ -110,7 +110,7 @@ async function AdminDashboardContent() {
                 key={post.id}
                 className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:gap-5"
               >
-                <div className="relative size-16 shrink-0 overflow-hidden rounded-md bg-sage sm:size-14">
+                <div className="relative size-16 shrink-0 overflow-hidden rounded-md bg-sage/15 sm:size-14">
                   {post.cover_image_url ? (
                     <Image
                       src={post.cover_image_url}
@@ -134,7 +134,7 @@ async function AdminDashboardContent() {
                     <span
                       className={`inline-block shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium ${
                         categoryLabel
-                          ? "bg-sage text-ink"
+                          ? "bg-sage-deep text-white"
                           : "bg-stone-100 text-muted"
                       }`}
                     >

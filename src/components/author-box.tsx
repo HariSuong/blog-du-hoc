@@ -10,7 +10,7 @@ export function AuthorBox({ publishedAt }: AuthorBoxProps) {
   return (
     <aside className="mt-14 bg-sage px-5 py-7 sm:px-8 sm:py-8">
       <div className="flex gap-4 sm:gap-5">
-        <div className="relative size-16 shrink-0 overflow-hidden rounded-full bg-white/50 sm:size-[4.5rem]">
+        <div className="relative size-16 shrink-0 overflow-hidden rounded-full bg-white/70 sm:size-[4.5rem]">
           {SITE_AUTHOR.avatarUrl ? (
             <Image
               src={SITE_AUTHOR.avatarUrl}

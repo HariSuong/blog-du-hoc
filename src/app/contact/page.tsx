@@ -6,7 +6,7 @@ import { SITE_AUTHOR } from "@/lib/author";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Liên hệ và kết nối với Little Journal.",
+  description: "Liên hệ và kết nối với Nhi Do.",
 };
 
 const SOCIAL_LINKS = [
@@ -31,7 +31,7 @@ export default function ContactPage() {
   return (
     <SiteShell>
       <div className="mx-auto grid w-full max-w-6xl grid-cols-1 lg:grid-cols-2">
-        <div className="relative min-h-[48vh] bg-sage/40 lg:min-h-[78vh]">
+        <div className="relative min-h-[48vh] bg-sage/50 lg:min-h-[78vh]">
           {SITE_AUTHOR.avatarUrl ? (
             <Image
               src={SITE_AUTHOR.avatarUrl}
@@ -58,14 +58,14 @@ export default function ContactPage() {
             Hãy gửi lời nhắn
           </h1>
           <p className="mt-5 max-w-md font-sans text-[15px] font-light leading-relaxed text-ink/75 sm:text-base">
-            Cảm ơn bạn đã ghé thăm Little Journal. Nếu bạn có câu hỏi về
+            Cảm ơn bạn đã ghé thăm Nhi Do. Nếu bạn có câu hỏi về
             Software Testing, góp ý nội dung hoặc muốn trao đổi chuyên môn — mình
             luôn sẵn sàng kết nối.
           </p>
 
           <a
             href={`mailto:${SITE_AUTHOR.socials.email}`}
-            className="mt-8 inline-flex w-fit items-center gap-2 rounded-md bg-cta px-5 py-2.5 font-sans text-sm font-medium text-white transition-opacity hover:opacity-85"
+            className="mt-8 inline-flex w-fit items-center gap-2 rounded-md bg-sage-deep px-5 py-2.5 font-sans text-sm font-medium text-white transition-opacity hover:opacity-90"
           >
             <Mail className="size-4" aria-hidden />
             {SITE_AUTHOR.socials.email}
@@ -78,7 +78,7 @@ export default function ContactPage() {
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block bg-white/55 px-5 py-4 transition-colors hover:bg-white/80"
+                  className="block bg-white/75 px-5 py-4 transition-colors hover:bg-white"
                 >
                   <span className="font-medium text-ink">{item.label}</span>
                   <span className="mt-0.5 block text-sm font-light leading-relaxed text-ink/65">

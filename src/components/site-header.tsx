@@ -27,7 +27,7 @@ export function SiteHeader() {
           href="/"
           className="font-serif text-xl font-bold tracking-normal text-ink transition-opacity hover:opacity-70 sm:text-2xl"
         >
-          Little Journal
+          Nhi Do
         </Link>
 
         <nav

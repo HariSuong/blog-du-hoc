@@ -60,7 +60,7 @@ function ToolbarButton({
       title={label}
       className={`inline-flex size-8 items-center justify-center rounded-md text-sm transition-colors disabled:opacity-40 ${
         active
-          ? "bg-sage font-medium text-ink"
+          ? "bg-sage-deep font-medium text-white"
           : "text-muted hover:bg-stone-100 hover:text-ink"
       }`}
     >

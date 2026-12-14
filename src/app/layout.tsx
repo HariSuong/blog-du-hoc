@@ -18,8 +18,8 @@ const montserrat = Montserrat({
 
 export const metadata: Metadata = {
   title: {
-    default: "Little Journal",
-    template: "%s · Little Journal",
+    default: "Nhi Do",
+    template: "%s · Nhi Do",
   },
   description:
     "Blog chia sẻ kiến thức chuyên ngành IT & Software Testing: Câu hỏi interview, AI Testing, API và Database.",

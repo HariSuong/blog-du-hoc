@@ -133,12 +133,12 @@ async function PostBody({ params }: PostPageProps) {
               {categoryInfo ? (
                 <Link
                   href={`/category/${categoryInfo.slug}`}
-                  className="inline-block rounded-full bg-sage px-3.5 py-1 font-sans text-xs font-medium tracking-wide text-ink transition-opacity hover:opacity-80"
+                  className="inline-block rounded-full bg-sage-deep px-3.5 py-1 font-sans text-xs font-medium tracking-wide text-white transition-opacity hover:opacity-85"
                 >
                   {categoryInfo.label}
                 </Link>
               ) : (
-                <span className="inline-block rounded-full bg-sage px-3.5 py-1 font-sans text-xs font-medium tracking-wide text-ink">
+                <span className="inline-block rounded-full bg-sage-deep px-3.5 py-1 font-sans text-xs font-medium tracking-wide text-white">
                   {categoryLabel}
                 </span>
               )}
@@ -158,7 +158,7 @@ async function PostBody({ params }: PostPageProps) {
 
         {post.cover_image_url ? (
           <figure className="mb-10 sm:mb-12">
-            <div className="relative aspect-[16/9] overflow-hidden rounded-lg bg-sage/40 sm:aspect-[16/10]">
+            <div className="relative aspect-[16/9] overflow-hidden rounded-lg bg-sage/10 sm:aspect-[16/10]">
               <Image
                 src={post.cover_image_url}
                 alt=""

@@ -18,7 +18,7 @@ export function PostCard({ post }: PostCardProps) {
   return (
     <article className="group flex h-full flex-col overflow-hidden bg-white shadow-sm ring-1 ring-black/5 transition-shadow hover:shadow-md">
       <Link href={`/posts/${post.slug}`} className="flex h-full flex-col">
-        <div className="relative aspect-[4/3] overflow-hidden bg-sage/40">
+        <div className="relative aspect-[4/3] overflow-hidden bg-sage/50">
           {post.cover_image_url ? (
             <Image
               src={post.cover_image_url}
@@ -30,7 +30,7 @@ export function PostCard({ post }: PostCardProps) {
           ) : (
             <div className="flex size-full items-center justify-center bg-sage">
               <span className="font-serif text-2xl font-bold tracking-normal text-ink/30">
-                LJ
+                ND
               </span>
             </div>
           )}
@@ -42,7 +42,7 @@ export function PostCard({ post }: PostCardProps) {
               {formatReadingTime(minutes)}
             </p>
             {categoryLabel ? (
-              <span className="inline-block rounded-full bg-white/75 px-2.5 py-0.5 font-sans text-[11px] font-medium tracking-wide text-ink">
+              <span className="inline-block rounded-full bg-sage-deep px-2.5 py-0.5 font-sans text-[11px] font-medium tracking-wide text-white">
                 {categoryLabel}
               </span>
             ) : null}

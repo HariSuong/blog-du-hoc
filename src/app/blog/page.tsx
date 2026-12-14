@@ -10,7 +10,7 @@ import type { PostListItem } from "@/types/post";
 
 export const metadata: Metadata = {
   title: "Blog",
-  description: "Toàn bộ journal entries của Little Journal.",
+  description: "Toàn bộ bài viết của Nhi Do.",
 };
 
 async function getAllPosts(): Promise<PostListItem[]> {
