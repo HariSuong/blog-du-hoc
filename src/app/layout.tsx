@@ -1,20 +1,6 @@
 import type { Metadata } from "next";
-import { Montserrat, Playfair_Display } from "next/font/google";
 import type { ReactNode } from "react";
 import "./globals.css";
-
-const playfair = Playfair_Display({
-  variable: "--font-heading",
-  subsets: ["latin", "vietnamese"],
-  display: "swap",
-});
-
-const montserrat = Montserrat({
-  variable: "--font-body",
-  subsets: ["latin", "vietnamese"],
-  weight: ["300", "400", "500", "600"],
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: {
@@ -31,10 +17,20 @@ export default function RootLayout({
   children: ReactNode;
 }>) {
   return (
-    <html
-      lang="vi"
-      className={`${playfair.variable} ${montserrat.variable} h-full antialiased`}
-    >
+    <html lang="vi" className="h-full antialiased">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        />
+      </head>
       <body className="flex min-h-full flex-col bg-background font-sans font-normal text-neutral-800">
         {children}
       </body>

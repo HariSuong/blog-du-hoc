@@ -3,6 +3,8 @@
 @config "../../tailwind.config.ts";
 
 :root {
+  --font-heading: "Playfair Display";
+  --font-body: "Montserrat";
   --background: #f9faf9;
   --foreground: #111827;
   --card: #ffffff;
@@ -24,8 +26,8 @@
   --color-sage-deep: var(--sage-deep);
   --color-ink: var(--ink);
   --color-cta: var(--cta);
-  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-heading), ui-serif, Georgia, "Times New Roman",
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, "Times New Roman",
     serif;
 }
 
