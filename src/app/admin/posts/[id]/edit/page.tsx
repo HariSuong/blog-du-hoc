@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { updatePost } from "@/app/admin/actions";
 import { PostForm } from "@/components/admin/post-form";
+import { getCategories } from "@/lib/categories";
 import { createClient } from "@/lib/supabase/server";
 import type { Post } from "@/types/post";
 
@@ -47,7 +48,10 @@ function FormFallback() {
 
 async function EditPostForm({ params }: EditPostPageProps) {
   const { id } = await params;
-  const post = await getPostById(id);
+  const [post, categories] = await Promise.all([
+    getPostById(id),
+    getCategories(),
+  ]);
 
   if (!post) {
     notFound();
@@ -72,7 +76,12 @@ async function EditPostForm({ params }: EditPostPageProps) {
       </header>
 
       <Suspense fallback={<FormFallback />}>
-        <PostForm mode="edit" post={post} action={updateAction} />
+        <PostForm
+          mode="edit"
+          post={post}
+          categories={categories}
+          action={updateAction}
+        />
       </Suspense>
     </>
   );

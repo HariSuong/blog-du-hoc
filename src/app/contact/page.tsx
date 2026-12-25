@@ -1,4 +1,3 @@
-import { Mail } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { SiteShell } from "@/components/site-shell";
@@ -6,7 +5,7 @@ import { SITE_AUTHOR } from "@/lib/author";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Liên hệ và kết nối với Nhi Do.",
+  description: "Liên hệ và kết nối với QA Engineer.",
 };
 
 const SOCIAL_LINKS = [
@@ -30,7 +29,7 @@ const SOCIAL_LINKS = [
 export default function ContactPage() {
   return (
     <SiteShell>
-      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 lg:grid-cols-2">
+      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 lg:grid-cols-2">
         <div className="relative min-h-[48vh] bg-sage/50 lg:min-h-[78vh]">
           {SITE_AUTHOR.avatarUrl ? (
             <Image
@@ -58,18 +57,10 @@ export default function ContactPage() {
             Hãy gửi lời nhắn
           </h1>
           <p className="mt-5 max-w-md font-sans text-[15px] font-light leading-relaxed text-ink/75 sm:text-base">
-            Cảm ơn bạn đã ghé thăm Nhi Do. Nếu bạn có câu hỏi về
+            Cảm ơn bạn đã ghé thăm QA Engineer. Nếu bạn có câu hỏi về
             Software Testing, góp ý nội dung hoặc muốn trao đổi chuyên môn — mình
             luôn sẵn sàng kết nối.
           </p>
-
-          <a
-            href={`mailto:${SITE_AUTHOR.socials.email}`}
-            className="mt-8 inline-flex w-fit items-center gap-2 rounded-md bg-sage-deep px-5 py-2.5 font-sans text-sm font-medium text-white transition-opacity hover:opacity-90"
-          >
-            <Mail className="size-4" aria-hidden />
-            {SITE_AUTHOR.socials.email}
-          </a>
 
           <ul className="mt-10 space-y-3 font-sans">
             {SOCIAL_LINKS.map((item) => (

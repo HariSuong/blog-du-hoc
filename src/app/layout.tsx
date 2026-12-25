@@ -4,11 +4,11 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Nhi Do",
-    template: "%s · Nhi Do",
+    default: "QA Engineer",
+    template: "%s · QA Engineer",
   },
   description:
-    "Blog chia sẻ kiến thức chuyên ngành IT & Software Testing: Câu hỏi interview, AI Testing, API và Database.",
+    "Blog chia sẻ kiến thức chuyên ngành IT & Software Testing: Interview, AI Testing, Automation Test, API, Database và Performance.",
 };
 
 export default function RootLayout({

@@ -2,21 +2,22 @@
 
 import { revalidatePath, revalidateTag } from "next/cache";
 import { redirect } from "next/navigation";
-import { CATEGORIES, isValidCategory } from "@/lib/categories";
+import { isValidCategory } from "@/lib/categories";
 import { createExcerpt } from "@/lib/excerpt";
 import { isEmptyHtml } from "@/lib/html";
 import { createSlug } from "@/lib/slug";
 import { createClient } from "@/lib/supabase/server";
 import { uploadBlogImage } from "@/lib/upload-image";
 
-function revalidatePosts(slug?: string) {
+function revalidatePosts(slug?: string, categorySlug?: string) {
   revalidateTag("posts", "max");
+  revalidateTag("categories", "max");
   revalidatePath("/");
   revalidatePath("/blog");
   revalidatePath("/admin");
-  for (const cat of CATEGORIES) {
-    revalidateTag(`category-${cat.slug}`, "max");
-    revalidatePath(`/category/${cat.slug}`);
+  if (categorySlug) {
+    revalidateTag(`category-${categorySlug}`, "max");
+    revalidatePath(`/category/${categorySlug}`);
   }
   if (slug) {
     revalidateTag(`post-${slug}`, "max");
@@ -125,7 +126,7 @@ export async function createPost(formData: FormData): Promise<PostActionResult> 
     };
   }
 
-  revalidatePosts(slug);
+  revalidatePosts(slug, categoryRaw);
   redirect("/admin");
 }
 
@@ -192,7 +193,7 @@ export async function updatePost(
     };
   }
 
-  revalidatePosts(updated?.slug);
+  revalidatePosts(updated?.slug, categoryRaw);
   redirect("/admin");
 }
 

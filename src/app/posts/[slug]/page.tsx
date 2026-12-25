@@ -9,7 +9,11 @@ import { CommentsSection } from "@/components/comments/comments-section";
 import { PostContentHtml } from "@/components/post-content";
 import { RecentPosts } from "@/components/recent-posts";
 import { SiteShell } from "@/components/site-shell";
-import { getCategoryBySlug, getCategoryLabel } from "@/lib/categories";
+import {
+  getCategories,
+  getCategoryBySlugFromList,
+  getCategoryLabelFromList,
+} from "@/lib/categories";
 import {
   estimateReadingTime,
   formatReadingTime,
@@ -83,7 +87,7 @@ async function getRecentPosts(
     )
     .neq("id", excludeId)
     .order("created_at", { ascending: false })
-    .limit(3);
+    .limit(4);
 
   if (error) {
     console.error("Không thể tải recent posts:", error.message);
@@ -115,18 +119,21 @@ async function PostBody({ params }: PostPageProps) {
     notFound();
   }
 
-  const [comments, recentPosts] = await Promise.all([
+  const [comments, recentPosts, categories] = await Promise.all([
     getComments(post.id),
     getRecentPosts(post.id),
+    getCategories(),
   ]);
 
   const readingTime = formatReadingTime(estimateReadingTime(post.content));
-  const categoryInfo = post.category ? getCategoryBySlug(post.category) : undefined;
-  const categoryLabel = getCategoryLabel(post.category);
+  const categoryInfo = post.category
+    ? getCategoryBySlugFromList(categories, post.category)
+    : undefined;
+  const categoryLabel = getCategoryLabelFromList(categories, post.category);
 
   return (
     <>
-      <article>
+      <article className="mx-auto max-w-4xl">
         <header className="mb-10 text-center sm:mb-12">
           {categoryLabel ? (
             <div className="mb-4">
@@ -135,7 +142,7 @@ async function PostBody({ params }: PostPageProps) {
                   href={`/category/${categoryInfo.slug}`}
                   className="inline-block rounded-full bg-sage-deep px-3.5 py-1 font-sans text-xs font-medium tracking-wide text-white transition-opacity hover:opacity-85"
                 >
-                  {categoryInfo.label}
+                  {categoryInfo.name}
                 </Link>
               ) : (
                 <span className="inline-block rounded-full bg-sage-deep px-3.5 py-1 font-sans text-xs font-medium tracking-wide text-white">
@@ -174,15 +181,17 @@ async function PostBody({ params }: PostPageProps) {
         <PostContentHtml html={post.content} />
       </article>
 
-      <AuthorBox publishedAt={post.created_at} />
+      <div className="mx-auto max-w-4xl">
+        <AuthorBox publishedAt={post.created_at} />
 
-      <CommentsSection
-        postId={post.id}
-        postSlug={post.slug}
-        initialComments={comments}
-      />
+        <CommentsSection
+          postId={post.id}
+          postSlug={post.slug}
+          initialComments={comments}
+        />
+      </div>
 
-      <RecentPosts posts={recentPosts} />
+      <RecentPosts posts={recentPosts} categories={categories} />
 
       <footer className="mt-14 border-t border-border pt-8">
         <Link
@@ -217,7 +226,7 @@ function PostSkeleton() {
 export default function PostPage({ params }: PostPageProps) {
   return (
     <SiteShell>
-      <div className="mx-auto w-full max-w-5xl flex-1 px-5 py-10 sm:px-8 sm:py-14 lg:px-10">
+      <div className="mx-auto w-full max-w-7xl flex-1 px-5 py-10 sm:px-6 sm:py-14 lg:px-8">
         <Link
           href="/blog"
           className="mb-10 inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-ink"

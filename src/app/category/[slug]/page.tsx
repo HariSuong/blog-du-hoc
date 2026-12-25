@@ -6,7 +6,7 @@ import { EmptyState } from "@/components/empty-state";
 import { PostCard } from "@/components/post-card";
 import { PostListSkeleton } from "@/components/post-list-skeleton";
 import { SiteShell } from "@/components/site-shell";
-import { getCategoryBySlug } from "@/lib/categories";
+import { getCategories, getCategoryBySlugFromList } from "@/lib/categories";
 import { createPublicClient } from "@/lib/supabase/public";
 import type { PostListItem } from "@/types/post";
 
@@ -40,22 +40,22 @@ async function getPostsByCategory(slug: string): Promise<PostListItem[]> {
 export async function generateMetadata({
   params,
 }: CategoryPageProps): Promise<Metadata> {
-  const { slug } = await params;
-  const category = getCategoryBySlug(slug);
+  const [{ slug }, categories] = await Promise.all([params, getCategories()]);
+  const category = getCategoryBySlugFromList(categories, slug);
 
   if (!category) {
     return { title: "Không tìm thấy chuyên mục" };
   }
 
   return {
-    title: category.label,
-    description: category.description,
+    title: category.name,
+    description: category.description ?? undefined,
   };
 }
 
 async function CategoryContent({ params }: CategoryPageProps) {
-  const { slug } = await params;
-  const category = getCategoryBySlug(slug);
+  const [{ slug }, categories] = await Promise.all([params, getCategories()]);
+  const category = getCategoryBySlugFromList(categories, slug);
 
   if (!category) {
     notFound();
@@ -67,22 +67,28 @@ async function CategoryContent({ params }: CategoryPageProps) {
     <>
       <header className="mb-12 text-center sm:mb-14">
         <h1 className="font-serif text-5xl font-bold tracking-normal text-ink sm:text-6xl lg:text-7xl">
-          {category.label}
+          {category.name}
         </h1>
-        <p className="mx-auto mt-4 max-w-lg font-sans text-[15px] font-light leading-relaxed text-muted">
-          {category.description}
-        </p>
+        {category.description ? (
+          <p className="mx-auto mt-4 max-w-2xl font-sans text-[15px] font-light leading-relaxed text-muted">
+            {category.description}
+          </p>
+        ) : null}
       </header>
 
       {posts.length === 0 ? (
         <EmptyState
-          title={`Chưa có bài viết trong ${category.label}`}
+          title={`Chưa có bài viết trong ${category.name}`}
           description="Các bài viết mới thuộc chuyên mục này sẽ sớm được cập nhật."
         />
       ) : (
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {posts.map((post) => (
-            <PostCard key={post.id} post={post} />
+            <PostCard
+              key={post.id}
+              post={post}
+              categoryLabel={category.name}
+            />
           ))}
         </div>
       )}
@@ -97,7 +103,7 @@ function CategoryFallback() {
         <div className="mx-auto h-12 w-64 animate-pulse rounded bg-stone-200/70 sm:h-14 sm:w-80" />
         <div className="mx-auto mt-4 h-4 w-80 max-w-full animate-pulse rounded bg-stone-200/50" />
       </div>
-      <PostListSkeleton count={6} />
+      <PostListSkeleton count={8} />
     </div>
   );
 }
@@ -105,7 +111,7 @@ function CategoryFallback() {
 export default function CategoryPage({ params }: CategoryPageProps) {
   return (
     <SiteShell>
-      <div className="mx-auto w-full max-w-6xl px-5 py-14 sm:px-6 sm:py-20">
+      <div className="mx-auto w-full max-w-7xl px-5 py-14 sm:px-6 sm:py-20">
         <Suspense fallback={<CategoryFallback />}>
           <CategoryContent params={params} />
         </Suspense>

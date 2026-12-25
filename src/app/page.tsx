@@ -6,7 +6,7 @@ import { HeroSection } from "@/components/hero-section";
 import { PostCard } from "@/components/post-card";
 import { PostListSkeleton } from "@/components/post-list-skeleton";
 import { SiteShell } from "@/components/site-shell";
-import { CATEGORIES } from "@/lib/categories";
+import { getCategories, getCategoryLabelFromList } from "@/lib/categories";
 import { createPublicClient } from "@/lib/supabase/public";
 import type { PostListItem } from "@/types/post";
 
@@ -22,7 +22,7 @@ async function getLatestPosts(): Promise<PostListItem[]> {
       "id, title, slug, category, excerpt, cover_image_url, created_at, content",
     )
     .order("created_at", { ascending: false })
-    .limit(3);
+    .limit(4);
 
   if (error) {
     console.error("Không thể tải bài viết mới nhất:", error.message);
@@ -33,7 +33,10 @@ async function getLatestPosts(): Promise<PostListItem[]> {
 }
 
 async function LatestEntries() {
-  const posts = await getLatestPosts();
+  const [posts, categories] = await Promise.all([
+    getLatestPosts(),
+    getCategories(),
+  ]);
 
   if (posts.length === 0) {
     return (
@@ -45,9 +48,13 @@ async function LatestEntries() {
   }
 
   return (
-    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
       {posts.map((post) => (
-        <PostCard key={post.id} post={post} />
+        <PostCard
+          key={post.id}
+          post={post}
+          categoryLabel={getCategoryLabelFromList(categories, post.category)}
+        />
       ))}
     </div>
   );
@@ -67,7 +74,7 @@ async function getCategoryPosts(slug: string): Promise<PostListItem[]> {
     )
     .eq("category", slug)
     .order("created_at", { ascending: false })
-    .limit(3);
+    .limit(4);
 
   if (error) {
     console.error(`Không thể tải bài viết chuyên mục ${slug}:`, error.message);
@@ -78,8 +85,10 @@ async function getCategoryPosts(slug: string): Promise<PostListItem[]> {
 }
 
 async function CategorySections() {
+  const categories = await getCategories();
+
   const sections = await Promise.all(
-    CATEGORIES.map(async (category) => ({
+    categories.map(async (category) => ({
       category,
       posts: await getCategoryPosts(category.slug),
     })),
@@ -94,7 +103,7 @@ async function CategorySections() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-16 px-5 pb-16 sm:px-6 sm:pb-24">
+    <div className="mx-auto w-full max-w-7xl space-y-16 px-5 pb-16 sm:px-6 sm:pb-24">
       {nonEmptySections.map(({ category, posts }) => (
         <section
           key={category.slug}
@@ -106,19 +115,23 @@ async function CategorySections() {
               id={`category-heading-${category.slug}`}
               className="font-serif text-2xl font-bold tracking-normal text-ink sm:text-3xl lg:text-4xl"
             >
-              {category.label}
+              {category.name}
             </h2>
             <Link
               href={`/category/${category.slug}`}
-              className="font-sans text-sm font-medium text-ink/75 transition-colors hover:text-ink"
+              className="font-sans text-sm font-medium text-ink/75 transition-colors hover:text-sage-deep"
             >
               Xem tất cả →
             </Link>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {posts.map((post) => (
-              <PostCard key={post.id} post={post} />
+              <PostCard
+                key={post.id}
+                post={post}
+                categoryLabel={category.name}
+              />
             ))}
           </div>
         </section>
@@ -132,12 +145,12 @@ export default function HomePage() {
     <SiteShell>
       <HeroSection />
 
-      <section className="mx-auto w-full max-w-6xl px-5 py-14 sm:px-6 sm:py-20">
+      <section className="mx-auto w-full max-w-7xl px-5 py-14 sm:px-6 sm:py-20">
         <h2 className="text-center font-serif text-3xl font-bold tracking-normal text-ink sm:text-4xl lg:text-5xl">
           Bài viết mới nhất
         </h2>
         <div className="mt-10">
-          <Suspense fallback={<PostListSkeleton />}>
+          <Suspense fallback={<PostListSkeleton count={4} />}>
             <LatestEntries />
           </Suspense>
         </div>

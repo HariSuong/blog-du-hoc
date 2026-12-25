@@ -2,39 +2,44 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import type { Category } from "@/types/category";
 
-const NAV_ITEMS = [
-  { href: "/", label: "Home" },
-  { href: "/category/cau-hoi-interview", label: "Câu hỏi interview" },
-  { href: "/category/ai-testing", label: "AI Testing" },
-  { href: "/category/api", label: "API" },
-  { href: "/category/database", label: "Database" },
-  { href: "/contact", label: "Contact" },
-] as const;
+type SiteHeaderProps = {
+  categories: Category[];
+};
 
 function isActive(pathname: string, href: string) {
   if (href === "/") return pathname === "/";
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export function SiteHeader() {
+export function SiteHeader({ categories }: SiteHeaderProps) {
   const pathname = usePathname();
+
+  const navItems = [
+    { href: "/", label: "Home" },
+    ...categories.map((cat) => ({
+      href: `/category/${cat.slug}`,
+      label: cat.name,
+    })),
+    { href: "/contact", label: "Contact" },
+  ];
 
   return (
     <header className="border-b border-border/70 bg-background/90 backdrop-blur-sm">
-      <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-6 sm:py-5">
+      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-5 py-4 sm:px-6 sm:py-5">
         <Link
           href="/"
-          className="font-serif text-xl font-bold tracking-normal text-ink transition-opacity hover:opacity-70 sm:text-2xl"
+          className="shrink-0 font-serif text-xl font-bold tracking-normal text-ink transition-opacity hover:opacity-70 sm:text-2xl"
         >
-          Nhi Do
+          QA Engineer
         </Link>
 
         <nav
           aria-label="Menu chính"
-          className="flex flex-wrap items-center justify-end gap-x-4 gap-y-1 font-sans text-sm font-light leading-relaxed sm:gap-x-6 sm:text-[15px]"
+          className="flex flex-wrap items-center justify-end gap-x-4 gap-y-1 font-sans text-sm font-light leading-relaxed sm:gap-x-5 lg:gap-x-6 sm:text-[15px]"
         >
-          {NAV_ITEMS.map((item) => {
+          {navItems.map((item) => {
             const active = isActive(pathname, item.href);
             return (
               <Link

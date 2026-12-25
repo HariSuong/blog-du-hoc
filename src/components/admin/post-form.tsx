@@ -6,7 +6,7 @@ import Link from "next/link";
 import { Suspense, useState, useTransition } from "react";
 import type { PostActionResult } from "@/app/admin/actions";
 import { CoverImageField } from "@/components/admin/cover-image-field";
-import { CATEGORIES } from "@/lib/categories";
+import type { Category } from "@/types/category";
 import type { Post } from "@/types/post";
 
 const RichTextEditor = dynamic(
@@ -30,10 +30,11 @@ const RichTextEditor = dynamic(
 type PostFormProps = {
   mode: "create" | "edit";
   post?: Post;
+  categories: Category[];
   action: (formData: FormData) => Promise<PostActionResult>;
 };
 
-export function PostForm({ mode, post, action }: PostFormProps) {
+export function PostForm({ mode, post, categories, action }: PostFormProps) {
   const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
 
@@ -91,9 +92,9 @@ export function PostForm({ mode, post, action }: PostFormProps) {
           <option value="" disabled>
             -- Chọn chuyên mục --
           </option>
-          {CATEGORIES.map((cat) => (
+          {categories.map((cat) => (
             <option key={cat.slug} value={cat.slug}>
-              {cat.label}
+              {cat.name}
             </option>
           ))}
         </select>

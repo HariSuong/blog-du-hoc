@@ -1,10 +1,10 @@
-import { ExternalLink, MessagesSquare, Pencil, Plus } from "lucide-react";
+import { ExternalLink, MessagesSquare, Pencil, Plus, Tags } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { DeletePostButton } from "@/components/admin/delete-post-button";
 import { LogoutButton } from "@/components/admin/logout-button";
-import { getCategoryLabel } from "@/lib/categories";
+import { getCategories, getCategoryLabelFromList } from "@/lib/categories";
 import { formatPostDate } from "@/lib/format-date";
 import { createClient } from "@/lib/supabase/server";
 
@@ -42,7 +42,10 @@ async function getAdminPosts(): Promise<AdminPostRow[]> {
 }
 
 async function AdminDashboardContent() {
-  const posts = await getAdminPosts();
+  const [posts, categories] = await Promise.all([
+    getAdminPosts(),
+    getCategories(),
+  ]);
   const totalComments = posts.reduce(
     (sum, post) => sum + (post.comments?.[0]?.count ?? 0),
     0,
@@ -54,7 +57,7 @@ async function AdminDashboardContent() {
         <div>
           <p className="text-sm text-muted">
             <Link href="/" className="transition-colors hover:text-ink">
-              Nhi Do
+              QA Engineer
             </Link>
           </p>
           <h1 className="mt-1 font-serif text-3xl font-bold tracking-normal text-ink">
@@ -62,6 +65,13 @@ async function AdminDashboardContent() {
           </h1>
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          <Link
+            href="/admin/categories"
+            className="inline-flex items-center gap-1.5 rounded-md border border-border bg-white px-3 py-2.5 text-sm text-muted transition-colors hover:text-ink"
+          >
+            <Tags className="size-4" aria-hidden />
+            Chuyên mục
+          </Link>
           <Link
             href="/admin/comments"
             className="inline-flex items-center gap-1.5 rounded-md border border-border bg-white px-3 py-2.5 text-sm text-muted transition-colors hover:text-ink"
@@ -103,7 +113,10 @@ async function AdminDashboardContent() {
         <ul className="divide-y divide-border overflow-hidden rounded-lg border border-border bg-white">
           {posts.map((post) => {
             const commentCount = post.comments?.[0]?.count ?? 0;
-            const categoryLabel = getCategoryLabel(post.category);
+            const categoryLabel = getCategoryLabelFromList(
+              categories,
+              post.category,
+            );
 
             return (
               <li

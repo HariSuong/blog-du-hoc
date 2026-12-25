@@ -44,6 +44,7 @@ declare module "lucide-react" {
   export const Redo2: LucideIcon;
   export const RemoveFormatting: LucideIcon;
   export const Strikethrough: LucideIcon;
+  export const Tags: LucideIcon;
   export const Trash2: LucideIcon;
   export const Underline: LucideIcon;
   export const Undo2: LucideIcon;
